@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Brand layer: the product's visual identity, on top of the base system
+   ========================================================================== */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f4f6fa;
+  --surface-3: #e8ecf2;
+  --border: #e4e8ef;
+  --border-strong: #cdd4de;
+  --text: #0e1726;
+  --text-2: #475467;
+  --text-3: #5f6c7e;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: #d8f6e9;
+  --accent-text: #04694a;
+  --accent-grad: linear-gradient(135deg, #059669, #0f766e);
+  --glow: 0 6px 18px rgba(5, 150, 105, 0.28);
+  --violet: #6d4fe0;
+  --violet-soft: #ece8fd;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.22);
+  --font: "Segoe UI Variable Text", Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #090e13;
+  --surface: #10171f;
+  --surface-2: #161f29;
+  --surface-3: #1f2a35;
+  --border: #212c37;
+  --border-strong: #34424f;
+  --text: #e9eff5;
+  --text-2: #a7b4c1;
+  --text-3: #8c9aa8;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: #0e3a2d;
+  --accent-text: #6ee7b7;
+  --on-accent: #04261c;
+  --accent-grad: linear-gradient(135deg, #34d399, #2dd4bf);
+  --glow: 0 6px 22px rgba(52, 211, 153, 0.25);
+  --violet: #a48df5;
+  --violet-soft: #271f4d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.7);
+}
+
+body {
+  background:
+    radial-gradient(900px 420px at 85% -120px, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Sidebar stays dark in both themes: it's the product's signature */
+.sidebar {
+  --surface: #0a1a17;
+  --surface-2: #12262a;
+  --surface-3: #1b3236;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef5f2;
+  --text-2: #a9bdb7;
+  --text-3: #8aa39c;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-text: #6ee7b7;
+  --accent: #34d399;
+  --on-accent: #04261c;
+  background: linear-gradient(180deg, #0b1f1b 0%, #081512 100%);
+  color: var(--text);
+  border-right: 0;
+}
+.sidebar-brand { border-bottom-color: var(--border); }
+.brand-mark { background: linear-gradient(135deg, #34d399, #0d9488); color: #04261c; box-shadow: 0 4px 14px rgba(52, 211, 153, 0.35); }
+.brand-text strong { font-family: var(--font-display); font-size: 15px; }
+/* The tagline runs to two lines, so the header grows instead of squeezing it */
+.sidebar-brand { height: auto; min-height: 68px; padding-block: 12px; }
+.brand-mark { flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand-text strong { margin-bottom: 3px; }
+.brand-text span { display: block; font-size: 11.5px; line-height: 1.35; text-wrap: balance; }
+.nav-item { position: relative; }
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+.sidebar-foot { border-top-color: var(--border); }
+
+.topbar {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: transparent;
+}
+.topbar-title h1, .card-title, .ios-card-title-group h2, .dialog-header h2, .welcome h2 { font-family: var(--font-display); }
+.topbar-title h1 { font-size: 20px; letter-spacing: -0.01em; }
+
+.btn-primary, .btn-apple-blue {
+  background: var(--accent-grad);
+  color: var(--on-accent);
+  box-shadow: var(--glow);
+}
+.btn-primary:hover:not(:disabled), .btn-apple-blue:hover:not(:disabled) { background: var(--accent-grad); filter: brightness(1.07); transform: translateY(-1px); }
+.btn { transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.12s, filter 0.12s, box-shadow 0.12s; }
+
+.ios-card, .card, .stat-tile { border-color: var(--border); box-shadow: var(--shadow-sm); }
+.ios-squircle { background: var(--accent-soft); color: var(--accent-text); border-radius: var(--radius); }
+
+/* Welcome banner */
+.welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(420px 200px at 90% -30%, rgba(52, 211, 153, 0.45), transparent 70%),
+    radial-gradient(360px 200px at 55% 140%, rgba(109, 79, 224, 0.4), transparent 70%),
+    linear-gradient(120deg, #0b2a26, #0a1a17 70%);
+  color: #f0f7f4;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.welcome h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+.welcome p { color: #b8cdc6; font-size: 14px; }
+.welcome-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.welcome-btn { background: rgba(255, 255, 255, 0.1); color: #f0f7f4; border-color: rgba(255, 255, 255, 0.16); }
+.welcome-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.welcome-btn.solid { background: #ecfdf5; color: #064e3b; border-color: transparent; }
+.welcome-btn.solid:hover { background: #ffffff; }
+
+/* Stat tiles */
+.stat-tile { padding: 16px 18px; }
+.kpi-top { display: flex; align-items: center; gap: 10px; }
+.kpi-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.kpi-icon svg { width: 15px; height: 15px; }
+.kpi-icon.green { background: var(--accent-soft); color: var(--accent-text); }
+.kpi-icon.violet { background: var(--violet-soft); color: var(--violet); }
+.kpi-icon.amber { background: var(--warning-soft); color: var(--warning); }
+.kpi-icon.blue { background: var(--info-soft); color: var(--info); }
+.stat-val { margin-top: 10px; font-family: var(--font-display); font-size: 30px; }
+.stat-spark { top: auto; bottom: 16px; }
+.stat-spark polyline { stroke: var(--accent); stroke-width: 2; opacity: 0.8; }
+.stat-tile.is-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.recent-avatar {
+  background: linear-gradient(135deg, hsl(var(--hue, 160) 62% 46%), hsl(calc(var(--hue, 160) + 40) 62% 38%));
+  color: #fff;
+}
+
+.attention-item { background: var(--surface-2); border-color: transparent; }
+.attention-item > svg { width: 18px; height: 18px; }
+
+.rule-item, .draft-card, .activity-entry { border-radius: 12px; }
+.rule-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.activity-entry { position: relative; padding-left: 16px; overflow: hidden; }
+.activity-entry::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.activity-entry.skipped::before, .activity-entry.pending::before { background: var(--series-4); }
+.activity-entry.failed::before { background: var(--danger); }
+.activity-entry.simulated::before { background: var(--info); }
+
+.ios-segmented-control, .feed-filter-pills, .range-toggle { background: var(--surface-2); border: 1px solid var(--border); }
+.ios-inset-group { background: var(--surface); }
+.tag-badge { border-radius: 999px; padding: 0 9px; }
+.badge-count.attention { background: var(--accent-grad); }
+input[type="checkbox"][switch]:checked { background: var(--accent-grad); }
+
+/* Same midnight palette as the home page */
+.sidebar {
+  --surface: #12163a;
+  --surface-2: #1b2049;
+  --surface-3: #272d5a;
+  --text: #f3f4fb;
+  --text-2: #bcc1dd;
+  --text-3: #9fa5c9;
+  background:
+    radial-gradient(240px 200px at 0% 0%, rgba(16, 185, 129, 0.2), transparent 70%),
+    radial-gradient(260px 240px at 100% 100%, rgba(124, 92, 255, 0.24), transparent 70%),
+    #0c0f2a;
+}
+.welcome {
+  background:
+    radial-gradient(44% 130% at 10% 0%, rgba(16, 185, 129, 0.55), transparent 70%),
+    radial-gradient(40% 130% at 92% 0%, rgba(124, 92, 255, 0.65), transparent 70%),
+    radial-gradient(34% 110% at 62% 120%, rgba(244, 63, 138, 0.34), transparent 70%),
+    #0c0f2a;
+  color: #f3f4fb;
+}
+.welcome p { color: #c9cde6; }
+.welcome-btn.solid { background: #ffffff; color: #12163a; }

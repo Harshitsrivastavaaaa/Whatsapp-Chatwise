@@ -1,0 +1,60 @@
+/* --- Dialogs ------------------------------------------------------------- */
+dialog {
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+}
+dialog::backdrop { background: rgba(8, 12, 10, 0.5); }
+dialog[open] { animation: page-in 0.16s var(--ease); }
+#templateDialog { width: min(820px, calc(100vw - 32px)); }
+.dialog-form { padding: 20px; }
+.dialog-grabber { display: none; }
+.dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.dialog-header h2 { font-size: 16px; font-weight: 650; }
+.dialog-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.template-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.template-card:hover { border-color: var(--accent); }
+.template-card h4 { font-size: 13.5px; font-weight: 600; }
+.template-card p {
+  font-size: 12.5px;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.template-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* --- Toast --------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 550;
+  animation: page-in 0.18s var(--ease);
+}

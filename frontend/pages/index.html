@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WhatsApp Chatwise: automated broadcasting with AI chat. Keyword replies, broadcasts and an offline AI that runs on your own computer." />
+  <meta name="color-scheme" content="dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/icons/site.webmanifest" />
+  <meta name="theme-color" content="#07150f" />
+  <title>WhatsApp Chatwise · Automated broadcasting with AI chat</title>
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <link rel="stylesheet" href="/assets/css/home.css" />
+  <script src="/assets/vendor/lucide.min.js"></script>
+</head>
+<body class="home">
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <div class="site-wrap site-nav-inner">
+      <a class="site-brand" href="/" aria-label="WhatsApp Chatwise home">
+        <span class="site-mark"><svg class="brand-glyph" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M32 9C18.7 9 8 18.9 8 31.2c0 6.9 3.4 13 8.7 17.1L13.5 57l11.2-4.9c2.3.6 4.8.9 7.3.9 13.3 0 24-9.9 24-21.8S45.3 9 32 9ZM35.5 17.5 22.5 34h8.2l-2.4 12.5L42 29.5h-8.6l2.1-12Z"/></svg></span>
+        <span>WhatsApp Chatwise</span>
+      </a>
+      <nav id="siteLinks" class="site-links" aria-label="Main">
+        <span id="navLamp" class="nav-lamp" aria-hidden="true"></span>
+        <a href="#try">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="site-actions">
+        <a class="btn btn-primary" href="/app">Open the tool</a>
+        <button type="button" id="homeMenuBtn" class="ios-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="homeMobileMenu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="homeMobileMenu" class="site-mobile-menu" aria-label="Mobile">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="site-wrap hero-copy">
+        <p class="hero-tag"><span class="status-dot connected"></span>Runs on your own computer</p>
+        <h1>Never leave a WhatsApp message <span class="grad">unanswered</span></h1>
+        <p class="hero-lead">
+          Instant keyword replies for what you're asked most, and an offline AI for everything else.
+          You decide who gets a reply and what it says.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-xl" href="/app">
+            <span>Open the tool</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a class="btn btn-ghost btn-xl" href="#try">Try the demo</a>
+        </div>
+        <ul class="hero-points">
+          <li><i data-lucide="check"></i>No API key</li>
+          <li><i data-lucide="check"></i>Replies in Hinglish too</li>
+          <li><i data-lucide="check"></i>Approve replies first if you want</li>
+        </ul>
+      </div>
+
+      <div id="heroStage" class="site-wrap hero-stage">
+        <div class="mock-window" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Example dashboard</span></div>
+          <div class="mock-body">
+            <div class="mock-side">
+              <b class="on"></b><b></b><b></b><b></b><b></b><b></b>
+            </div>
+            <div class="mock-main">
+              <div class="mock-kpis">
+                <div><small>Replies today</small><strong>24</strong></div>
+                <div><small>Written by AI</small><strong>11</strong></div>
+                <div><small>Reply rate</small><strong>92%</strong></div>
+              </div>
+              <div class="mock-chart"><i style="--h:38%; --i:0"></i><i style="--h:52%; --i:1"></i><i style="--h:44%; --i:2"></i><i style="--h:70%; --i:3"></i><i style="--h:58%; --i:4"></i><i style="--h:86%; --i:5"></i><i style="--h:74%; --i:6"></i></div>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-demo floating" aria-label="Example conversation">
+          <figcaption class="demo-head">
+            <span class="demo-avatar" aria-hidden="true">R</span>
+            <span><strong>Rahul</strong><small>Example chat</small></span>
+            <span class="demo-live"><span class="status-dot connected"></span>Auto-Reply on</span>
+          </figcaption>
+          <div id="heroChat" class="demo-chat">
+            <div class="demo-msg in">Hi</div>
+            <div class="demo-msg out">Hey Rahul! How can I help you today?<small>Keyword rule · instant</small></div>
+            <div class="demo-msg in">What time are you open tomorrow?</div>
+            <div class="demo-msg out">We're open from 10am to 6pm. See you then!<small>Offline AI · from your facts</small></div>
+            <div class="demo-msg in">Kal milne aa sakta hoon?</div>
+            <div class="demo-msg out draft">Haan, thodi der mein confirm karke batata hoon.<small>Draft · waiting for your approval</small></div>
+          </div>
+        </figure>
+        <div class="float-chip one" aria-hidden="true"><i data-lucide="zap"></i>Rule matched</div>
+        <div class="float-chip two" aria-hidden="true"><i data-lucide="bot-message-square"></i>Answered offline</div>
+      </div>
+    </section>
+
+    <section id="try" class="site-section alt">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2>See how a message gets handled</h2>
+          <p>Pick a message or type your own. This is a demo, so nothing is sent.</p>
+        </div>
+        <div class="playground">
+          <div class="play-controls">
+            <div class="play-chips" id="playChips">
+              <button type="button" class="play-chip">Hi</button>
+              <button type="button" class="play-chip">What time are you open?</button>
+              <button type="button" class="play-chip">Kal milne aa sakta hoon?</button>
+              <button type="button" class="play-chip">Can you do a discount?</button>
+            </div>
+            <form id="playForm" class="play-form">
+              <input id="playInput" type="text" maxlength="120" placeholder="Type a message…" autocomplete="off" aria-label="Demo message" />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <ol id="playSteps" class="play-steps">
+              <li data-step="filter"><span></span><div><strong>Contact allowed</strong><small>Checks your block list</small></div></li>
+              <li data-step="rule"><span></span><div><strong>Keyword rule</strong><small>Instant, in your own words</small></div></li>
+              <li data-step="ai"><span></span><div><strong>Offline AI</strong><small>Answers from your facts</small></div></li>
+              <li data-step="send"><span></span><div><strong>Reply</strong><small>Sent, or held as a draft for you</small></div></li>
+            </ol>
+          </div>
+          <div class="play-phone">
+            <div class="demo-head">
+              <span class="demo-avatar" aria-hidden="true">Y</span>
+              <span><strong>You, as a contact</strong><small>Demo chat</small></span>
+            </div>
+            <div id="playChat" class="demo-chat play-chat" aria-live="polite">
+              <p class="play-empty">Send a message to watch what happens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="site-section">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2>Everything for handling messages when you can't</h2>
+          <p>Start with simple rules, then add AI when you're ready.</p>
+        </div>
+        <div class="feature-grid bento">
+          <article class="feature span-4 tone-violet">
+            <span class="feature-icon"><i data-lucide="bot-message-square"></i></span>
+            <h3>Offline AI replies</h3>
+            <p>A local model answers anything your rules don't cover, using only the facts you give it.</p>
+            <div class="viz viz-ai" aria-hidden="true">
+              <span class="viz-in">What time are you open?</span>
+              <span class="viz-out"><i data-lucide="bot-message-square"></i>10am to 6pm, Monday to Friday</span>
+              <span class="viz-model"><b></b>gemma2:2b · running on this PC</span>
+            </div>
+          </article>
+          <article class="feature span-2">
+            <span class="feature-icon"><i data-lucide="zap"></i></span>
+            <h3>Keyword rules</h3>
+            <p>Instant replies in your own words.</p>
+            <div class="viz viz-keys" aria-hidden="true"><span>hi</span><span>price</span><span>address</span><span>urgent</span></div>
+          </article>
+          <article class="feature span-2">
+            <span class="feature-icon"><i data-lucide="shield-check"></i></span>
+            <h3>Draft or Auto</h3>
+            <p>Check each AI reply first, or let it answer alone.</p>
+            <div class="viz viz-toggle" aria-hidden="true"><span>Draft</span><span class="on">Auto</span></div>
+          </article>
+          <article class="feature span-2">
+            <span class="feature-icon"><i data-lucide="moon-star"></i></span>
+            <h3>Away mode</h3>
+            <p>Scheduled replies, sent once per person.</p>
+            <div class="viz viz-time" aria-hidden="true"><i></i><span>22:00</span><span>08:00</span></div>
+          </article>
+          <article class="feature span-2">
+            <span class="feature-icon"><i data-lucide="user-check"></i></span>
+            <h3>Contact controls</h3>
+            <p>Choose exactly who gets automatic replies.</p>
+            <div class="viz viz-people" aria-hidden="true"><b style="--hue:160">A</b><b style="--hue:120">P</b><b style="--hue:80">R</b><b class="blocked">M</b></div>
+          </article>
+          <article class="feature span-6 wide tone-green">
+            <div>
+              <span class="feature-icon"><i data-lucide="chart-column"></i></span>
+              <h3>A live dashboard for every message</h3>
+              <p>See how each message was handled and exactly why anything was skipped.</p>
+            </div>
+            <div class="viz viz-feed" aria-hidden="true">
+              <span><b class="ok"></b>Replied<em>Keyword rule</em></span>
+              <span><b class="ai"></b>Replied<em>Offline AI</em></span>
+              <span><b class="skip"></b>Skipped<em>Contact on your block list</em></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="site-section alt">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2>Up and running in three steps</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Link WhatsApp</h3>
+            <p>Scan a QR code in Linked Devices, the same way you'd use WhatsApp Web.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Set your replies</h3>
+            <p>Add keyword rules, an away message, and the facts the AI may use.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>Stay in control</h3>
+            <p>Watch the dashboard, approve drafts, and switch everything off with one toggle.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="privacy" class="site-section">
+      <div class="site-wrap privacy">
+        <div>
+          <h2>Your chats stay on your computer</h2>
+          <p>
+            The AI runs locally through Ollama, so your messages aren't sent to any cloud AI service.
+            Your settings and logs are stored on your own machine, not on our servers.
+          </p>
+        </div>
+        <ul class="privacy-list">
+          <li><i data-lucide="hard-drive"></i><span><strong>Local AI</strong>Works with no API key or AI subscription</span></li>
+          <li><i data-lucide="lock"></i><span><strong>Local by default</strong>The tool only accepts connections from your own computer</span></li>
+          <li><i data-lucide="user-x"></i><span><strong>You choose who</strong>Blocked contacts never reach the AI</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="site-section alt">
+      <div class="site-wrap faq-wrap">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+        <details class="faq">
+          <summary>Do I need an API key or a paid AI plan?</summary>
+          <p>No. The AI uses free local models through Ollama. You'll need Ollama and a small model installed on your computer.</p>
+        </details>
+        <details class="faq">
+          <summary>How fast are AI replies?</summary>
+          <p>It depends on your computer. Keyword rules are instant. On a basic PC with no graphics card, AI replies can take from about 20 seconds to over a minute.</p>
+        </details>
+        <details class="faq">
+          <summary>Can the AI make mistakes?</summary>
+          <p>Yes. Small local models can get details wrong or agree to things you didn't intend. Use Draft mode to check each reply before it goes out.</p>
+        </details>
+        <details class="faq">
+          <summary>Does my computer need to stay on?</summary>
+          <p>Yes. Replies only go out while the tool is running and linked to WhatsApp.</p>
+        </details>
+        <details class="faq">
+          <summary>Is this an official WhatsApp product?</summary>
+          <p>No. It's an independent tool that connects as a linked device through an unofficial library. WhatsApp may restrict accounts that use automation, so use it carefully and at your own risk.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="site-section cta-band">
+      <div class="site-wrap cta-inner">
+        <h2>Ready to stop missing messages?</h2>
+        <a class="btn btn-primary btn-xl" href="/app">
+          <span>Open the tool</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="site-brand" href="/">
+          <span class="site-mark"><svg class="brand-glyph" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M32 9C18.7 9 8 18.9 8 31.2c0 6.9 3.4 13 8.7 17.1L13.5 57l11.2-4.9c2.3.6 4.8.9 7.3.9 13.3 0 24-9.9 24-21.8S45.3 9 32 9ZM35.5 17.5 22.5 34h8.2l-2.4 12.5L42 29.5h-8.6l2.1-12Z"/></svg></span>
+          <span>WhatsApp Chatwise</span>
+        </a>
+        <p>Automated broadcasting with AI chat. Keyword replies, broadcasts and an offline AI, running on your own computer.</p>
+        <span class="footer-status"><span class="status-dot connected"></span>No API key. No cloud AI.</span>
+      </div>
+
+      <nav aria-label="Product">
+        <h3>Product</h3>
+        <a href="#try">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <nav aria-label="Tool">
+        <h3>Tool</h3>
+        <a href="/app#overview">Overview</a>
+        <a href="/app#ai">AI Assistant</a>
+        <a href="/app#rules">Rules</a>
+        <a href="/app#logs">Live Activity</a>
+      </nav>
+
+      <nav aria-label="Help">
+        <h3>Help</h3>
+        <a href="#faq">FAQ</a>
+        <a href="/app#settings">Link WhatsApp</a>
+        <a href="https://ollama.com" target="_blank" rel="noopener noreferrer">Get Ollama</a>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <p>© <span id="footerYear"></span> WhatsApp Chatwise</p>
+      <p>Not affiliated with WhatsApp LLC or Meta Platforms, Inc.</p>
+      <a class="footer-top-link" href="#">Back to top<i data-lucide="arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/home/home.js"></script>
+</body>
+</html>

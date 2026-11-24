@@ -1,0 +1,55 @@
+/* --- Cards --------------------------------------------------------------- */
+.ios-card, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.ios-card + .ios-card { margin-top: 16px; }
+
+.ios-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.ios-card-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ios-card-title-group h2 { font-size: 15px; font-weight: 650; line-height: 1.3; }
+.ios-card-title-group p { font-size: 13px; color: var(--text-2); }
+.ios-squircle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.card-title { font-size: 14px; font-weight: 650; }
+.card-sub { font-size: 12.5px; color: var(--text-3); }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Section labels: the page title already names the page, so the first one goes */
+.ios-section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ios-section-eyebrow [data-lucide], .ios-section-eyebrow svg { display: none; }
+.tab-pane > .ios-section-eyebrow:first-child { display: none; }
+.tab-pane > .ios-section-eyebrow { margin-top: 20px; }

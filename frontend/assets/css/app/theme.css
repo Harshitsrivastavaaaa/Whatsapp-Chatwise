@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Theme: deep forest with a lime accent. One colour family across the product.
+   Chart series keep their validated palette, so categories stay distinguishable.
+   ========================================================================== */
+:root {
+  --bg: #f4f6ef;
+  --surface: #ffffff;
+  --surface-2: #eff2e8;
+  --surface-3: #e3e8da;
+  --border: #e0e5d6;
+  --border-strong: #c8d0bb;
+  --text: #0f201a;
+  --text-2: #45564b;
+  --text-3: #5b6b60;
+  --accent: #127f4e;
+  --accent-hover: #0e6a41;
+  --accent-soft: #def5e2;
+  --accent-text: #0b673f;
+  --on-accent: #ffffff;
+  --accent-grad: linear-gradient(135deg, #16955b, #0e7a4c);
+  --glow: 0 6px 18px rgba(18, 127, 78, 0.26);
+  --violet: #557009;
+  --violet-soft: #eef7cd;
+  --warning: #8a5a00;
+  --warning-soft: #fbf0d4;
+  --info: #0f6b7a;
+  --info-soft: #dcf2f4;
+  --bubble-out: #d9f7c4;
+  --bubble-out-text: #10230f;
+}
+
+:root[data-theme="dark"] {
+  --bg: #07130e;
+  --surface: #0e1c15;
+  --surface-2: #14271e;
+  --surface-3: #1d3528;
+  --border: #1f3428;
+  --border-strong: #33503f;
+  --text: #eef5ec;
+  --text-2: #b0c2b4;
+  --text-3: #91a597;
+  --accent: #b8f25c;
+  --accent-hover: #cffa85;
+  --accent-soft: #223c1c;
+  --accent-text: #c9f57c;
+  --on-accent: #0a2415;
+  --accent-grad: linear-gradient(135deg, #c6f56b, #72e6a2);
+  --glow: 0 6px 22px rgba(184, 242, 92, 0.22);
+  --violet: #c9f57c;
+  --violet-soft: #2a431c;
+  --warning: #eec25e;
+  --warning-soft: #36301a;
+  --info: #7fd8e2;
+  --info-soft: #14323a;
+  --bubble-out: #145c3f;
+  --bubble-out-text: #eafbef;
+}
+
+.sidebar {
+  --surface: #0d2018;
+  --surface-2: #143027;
+  --surface-3: #1e3f31;
+  --text: #f1f7ee;
+  --text-2: #bccdbf;
+  --text-3: #9db1a2;
+  --accent: #b8f25c;
+  --accent-soft: rgba(184, 242, 92, 0.14);
+  --accent-text: #cdf98b;
+  --on-accent: #0a2415;
+  --accent-grad: linear-gradient(135deg, #c6f56b, #72e6a2);
+  background:
+    radial-gradient(260px 220px at 0% 0%, rgba(184, 242, 92, 0.13), transparent 70%),
+    linear-gradient(180deg, #0c2118, #07150f);
+}
+.brand-mark { background: linear-gradient(135deg, #c6f56b, #5fdc9a); color: #0a2415; box-shadow: 0 4px 16px rgba(184, 242, 92, 0.3); }
+
+.welcome {
+  background:
+    radial-gradient(46% 140% at 96% -10%, rgba(184, 242, 92, 0.42), transparent 70%),
+    radial-gradient(40% 130% at 8% 120%, rgba(45, 212, 150, 0.32), transparent 70%),
+    linear-gradient(110deg, #0c2a1f, #07150f);
+}
+.welcome p { color: #c4d4c7; }
+.welcome-btn.solid { background: #c6f56b; color: #0a2415; }
+.welcome-btn.solid:hover { background: #d6fb90; }
+
+/* Two-tone icons: a soft tinted fill under the outline */
+svg.lucide { stroke-width: 1.75; }
+.nav-item svg, .kpi-icon svg, .ios-squircle svg, .attention-item > svg, .command-item svg {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+.nav-item svg { width: 18px; height: 18px; }
+.kpi-icon { width: 34px; height: 34px; border-radius: 11px; }
+.kpi-icon svg { width: 17px; height: 17px; }
+.kpi-icon.violet { background: var(--violet-soft); color: var(--violet); }
+.ios-squircle { width: 38px; height: 38px; border-radius: 12px; }
+.ios-squircle svg { width: 19px; height: 19px; }
+
+/* Sidebar fits a laptop screen, and very short windows scroll without a visible bar */
+.sidebar-nav {
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 8px 10px;
+}
+.sidebar-nav::-webkit-scrollbar { display: none; }
+.sidebar .nav-item { min-height: 34px; padding: 6px 10px; }
+.nav-group-label { padding: 10px 10px 2px; }
+
+.sidebar-foot {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+}
+.sidebar-foot .account-chip { flex: 1; min-width: 0; }
+.sidebar .collapse-btn {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+.collapse-btn > span { display: none; }
+@media (min-width: 861px) {
+  body.sidebar-collapsed .sidebar-foot { flex-direction: column; }
+  body.sidebar-collapsed .sidebar-foot .account-chip { flex: none; width: 100%; }
+}
+
+.import-note {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+}
+.import-note.success { background: var(--accent-soft); color: var(--accent-text); }
+.import-note.warning { background: var(--warning-soft); color: var(--warning); }
+.import-note.error { background: var(--danger-soft); color: var(--danger); }
+
+.brand-mark .brand-glyph { width: 22px; height: 22px; fill: currentColor; }
+
+.country-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  background: var(--warning-soft);
+}
+.country-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warning);
+}
+.country-bar-controls { display: flex; align-items: center; gap: 8px; flex: 1 1 280px; justify-content: flex-end; min-width: 0; }
+.country-bar-controls select { width: auto; min-width: 0; flex: 0 1 260px; }
+.country-bar-controls .btn { flex-shrink: 0; min-height: 34px; }
+#countryCodeDone { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#countryCodeDone.hidden { display: none; }

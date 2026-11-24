@@ -1,0 +1,12 @@
+node_modules/
+
+# Your WhatsApp login, settings, contacts, messages and uploads
+storage/
+
+# AI models are gigabytes each: keep only the guide and the download script
+models/*
+!models/README.md
+!models/download-models.bat
+
+.env
+*.log

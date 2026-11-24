@@ -1,0 +1,132 @@
+/* --- Dynamic elements ---------------------------------------------------- */
+.site-nav { transition: box-shadow 0.15s; }
+.site-nav.scrolled { box-shadow: var(--shadow-sm); }
+.site-links a { position: relative; transition: color 0.12s; }
+.site-links a.active { color: var(--text); }
+.site-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.site-menu-btn { display: none; }
+.site-mobile-menu { display: none; }
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease) var(--delay, 0ms), transform 0.5s var(--ease) var(--delay, 0ms);
+}
+html.js .reveal.in { opacity: 1; transform: none; }
+
+.feature { position: relative; overflow: hidden; }
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.feature:hover::before { opacity: 1; }
+.feature > * { position: relative; }
+
+.demo-msg.pop { animation: bubble-in 0.22s var(--ease); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+.demo-msg.typing { padding: 10px 12px; color: var(--bubble-out-text); }
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.play-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.play-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, transform 0.12s;
+}
+.play-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.play-chip:active { transform: scale(0.97); }
+.play-form { display: flex; gap: 8px; margin-bottom: 18px; }
+.play-form input { flex: 1; min-width: 0; min-height: 38px; }
+
+.play-steps { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.play-steps li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--text-3);
+  transition: color 0.2s, opacity 0.2s;
+}
+.play-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 32px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--border);
+}
+.play-steps span {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+.play-steps strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.play-steps small { display: block; font-size: 13px; }
+.play-steps li.active { color: var(--text); }
+.play-steps li.active span { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.play-steps li.done { color: var(--text); }
+.play-steps li.done span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.play-steps li.done span::before { content: "✓"; }
+.play-steps li.skipped { opacity: 0.5; }
+.play-steps li.skipped strong { text-decoration: line-through; }
+
+.play-phone {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 360px;
+}
+.play-chat { flex: 1; height: 0; min-height: 300px; overflow-y: auto; }
+.play-empty { margin: auto; color: var(--text-3); font-size: 14px; text-align: center; }
+
+@media (max-width: 920px) {
+  .playground { grid-template-columns: minmax(0, 1fr); }
+  .site-menu-btn { display: inline-grid; }
+  .site-mobile-menu.open {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 16px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .site-mobile-menu a { padding: 9px 0; font-weight: 500; color: var(--text-2); }
+}
+
+@media (max-width: 620px) {
+  .site-actions .btn { padding: 6px 10px; }
+}

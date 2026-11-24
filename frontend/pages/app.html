@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/icons/site.webmanifest" />
+  <meta name="theme-color" content="#07150f" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved) {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  </script>
+  <title>WhatsApp Chatwise</title>
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <script src="/assets/vendor/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- Shown while the live event stream to the server is down -->
+  <div id="serverOfflineBanner" class="server-offline-banner hidden" role="alert">
+    <span class="spinner"></span>
+    <span>Lost connection to the dashboard server. Changes may not save. Reconnecting…</span>
+  </div>
+
+  <div class="app-shell">
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <a class="sidebar-brand" href="/" title="Back to the home page">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-glyph" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M32 9C18.7 9 8 18.9 8 31.2c0 6.9 3.4 13 8.7 17.1L13.5 57l11.2-4.9c2.3.6 4.8.9 7.3.9 13.3 0 24-9.9 24-21.8S45.3 9 32 9ZM35.5 17.5 22.5 34h8.2l-2.4 12.5L42 29.5h-8.6l2.1-12Z"/></svg>
+        </div>
+        <div class="brand-text">
+          <strong>WhatsApp Chatwise</strong>
+          <span>AI Automated Chats and Broadcasting</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item" data-tab="overviewTab">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </button>
+        <div class="nav-group-label">Automation</div>
+        <button type="button" class="nav-item" data-tab="aiTab">
+          <i data-lucide="bot-message-square"></i>
+          <span>AI Assistant</span>
+          <span id="draftsCountBadge" class="badge-count attention hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="rulesTab">
+          <i data-lucide="messages-square"></i>
+          <span>Rules</span>
+          <span id="rulesCountBadge" class="badge-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="awayTab">
+          <i data-lucide="moon-star"></i>
+          <span>Away Mode</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="contactsTab">
+          <i data-lucide="user-check"></i>
+          <span>Contacts</span>
+        </button>
+        <div class="nav-group-label">Outreach</div>
+        <button type="button" class="nav-item" data-tab="bulkTab">
+          <i data-lucide="megaphone"></i>
+          <span>Broadcast</span>
+        </button>
+        <div class="nav-group-label">Monitor</div>
+        <button type="button" class="nav-item" data-tab="logsTab">
+          <i data-lucide="radio"></i>
+          <span>Live Activity</span>
+          <span id="liveUnreadBadge" class="badge-count attention hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="settingsTab">
+          <i data-lucide="settings-2"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" id="sidebarCollapseBtn" class="nav-item collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+          <span>Collapse</span>
+        </button>
+        <button type="button" class="account-chip" data-goto="settingsTab">
+          <span id="sidebarDot" class="status-dot disconnected"></span>
+          <div>
+            <strong id="sidebarAccountName">Not connected</strong>
+            <small id="sidebarAccountSub">WhatsApp</small>
+          </div>
+        </button>
+      </div>
+    </aside>
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" id="sidebarToggleBtn" class="ios-icon-btn sidebar-toggle" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle">How your automation is doing</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="commandOpenBtn" class="command-trigger" title="Search pages and actions">
+            <i data-lucide="search"></i>
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" id="aiWorkingPill" class="status-pill ai-working hidden" data-goto="aiTab">
+            <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>AI is writing</span>
+          </button>
+          <button type="button" id="dynamicIsland" class="status-pill" title="WhatsApp connection">
+            <span id="islandDot" class="status-dot disconnected"></span>
+            <span id="islandStatusText">Disconnected</span>
+          </button>
+          <label class="master-control" title="Turn all automatic replies on or off">
+            <span>Auto-Reply</span>
+            <input id="masterEnabledToggle" type="checkbox" switch checked />
+          </label>
+          <button type="button" id="themeToggleBtn" class="ios-icon-btn" title="Toggle theme" aria-label="Toggle theme">
+            <svg id="themeIconSun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page">
+
+      <!-- OVERVIEW -->
+      <div id="overviewTab" class="tab-pane active" role="tabpanel">
+        <section class="welcome" aria-labelledby="welcomeTitle">
+          <div>
+            <h2 id="welcomeTitle">Welcome back</h2>
+            <p id="welcomeText">Checking your automation…</p>
+          </div>
+          <div class="welcome-actions">
+            <button type="button" class="btn welcome-btn" data-goto="logsTab">
+              <i data-lucide="activity"></i>
+              <span>Live Activity</span>
+            </button>
+            <button type="button" class="btn welcome-btn solid" data-goto="aiTab">
+              <i data-lucide="bot-message-square"></i>
+              <span>AI Assistant</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="kpi-grid" aria-label="Today at a glance">
+          <div class="stat-tile is-link" role="link" tabindex="0" data-goto="logsTab" data-log-filter="replied">
+            <span class="kpi-top"><span class="kpi-icon green"><i data-lucide="reply"></i></span><span class="stat-label">Replies today</span></span>
+            <span id="statReplied" class="stat-val">0</span>
+            <span id="statRepliedDelta" class="stat-delta"></span>
+            <svg id="sparkReplied" class="stat-spark" viewBox="0 0 64 26" aria-hidden="true"></svg>
+          </div>
+          <div class="stat-tile is-link" role="link" tabindex="0" data-goto="aiTab">
+            <span class="kpi-top"><span class="kpi-icon violet"><i data-lucide="bot-message-square"></i></span><span class="stat-label">Written by AI today</span></span>
+            <span id="statAi" class="stat-val">0</span>
+            <span id="statAiDelta" class="stat-delta"></span>
+            <svg id="sparkAi" class="stat-spark" viewBox="0 0 64 26" aria-hidden="true"></svg>
+          </div>
+          <div class="stat-tile is-link" role="link" tabindex="0" data-goto="logsTab" data-log-filter="skipped">
+            <span class="kpi-top"><span class="kpi-icon amber"><i data-lucide="message-circle-off"></i></span><span class="stat-label">Not answered today</span></span>
+            <span id="statSkipped" class="stat-val">0</span>
+            <span id="statSkippedDelta" class="stat-delta"></span>
+            <svg id="sparkSkipped" class="stat-spark" viewBox="0 0 64 26" aria-hidden="true"></svg>
+          </div>
+          <div class="stat-tile">
+            <span class="kpi-top"><span class="kpi-icon blue"><i data-lucide="gauge"></i></span><span class="stat-label">Reply rate, 7 days</span></span>
+            <span id="statRate" class="stat-val">–</span>
+            <span id="statRateNote" class="stat-delta"></span>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <section class="card" aria-labelledby="chartTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="chartTitle" class="card-title">Messages, last 7 days</h2>
+                <p class="card-sub">Each incoming message, by how it was handled</p>
+              </div>
+              <div class="range-toggle" role="group" aria-label="Chart period">
+                <button type="button" class="active" data-range="7" aria-pressed="true">7 days</button>
+                <button type="button" data-range="14" aria-pressed="false">14 days</button>
+              </div>
+            </div>
+            <div id="chartLegend" class="chart-legend"></div>
+            <div id="activityChart" class="chart-box"><div class="skeleton skeleton-fill"></div></div>
+            <details class="chart-table-wrap">
+              <summary>View as table</summary>
+              <div id="activityTable"></div>
+            </details>
+            <p class="chart-note">Based on your latest 200 logged messages.</p>
+          </section>
+
+          <section class="card" aria-labelledby="statusTitle">
+            <div class="card-head">
+              <h2 id="statusTitle" class="card-title">System status</h2>
+              <button type="button" class="link-btn" data-goto="settingsTab">Settings</button>
+            </div>
+            <div class="status-list">
+              <div class="status-row"><span>WhatsApp</span><strong id="statusWhatsapp">–</strong></div>
+              <div class="status-row"><span>Auto-Reply</span><strong id="statusMaster">–</strong></div>
+              <div class="status-row"><span>AI replies</span><strong id="statusAi">–</strong></div>
+              <div class="status-row"><span>Away mode</span><strong id="statAway">Off</strong></div>
+              <div class="status-row"><span>Active rules</span><strong id="statRules">0</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="overview-grid even">
+          <section class="card" aria-labelledby="attentionTitle">
+            <div class="card-head"><h2 id="attentionTitle" class="card-title">Needs attention</h2></div>
+            <div id="attentionList" class="attention-list"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+          </section>
+
+          <section class="card" aria-labelledby="recentTitle">
+            <div class="card-head">
+              <h2 id="recentTitle" class="card-title">Recent activity</h2>
+              <button type="button" class="link-btn" data-goto="logsTab">View all</button>
+            </div>
+            <div id="recentList" class="recent-list"><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="settingsTab" class="tab-pane" role="tabpanel">
+        <div class="settings-grid">
+          <div id="deviceHubCard" class="ios-card">
+            <div class="ios-card-header">
+              <div class="ios-card-title-group">
+                <div class="ios-squircle"><i data-lucide="smartphone"></i></div>
+                <div>
+                  <h2>WhatsApp connection</h2>
+                  <p>The linked device this app replies from</p>
+                </div>
+              </div>
+              <button id="refreshQrBtn" class="btn btn-secondary btn-sm" type="button" title="Request a new QR code">
+                <i data-lucide="rotate-cw"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+
+            <div id="qrContainer" style="text-align:center;">
+              <div id="qrPlaceholder" style="padding: 16px 0;">
+                <div class="spinner" style="margin: 0 auto 8px;"></div>
+                <p id="qrStatusMessage" style="font-size:13px; color:var(--text-2);">Starting WhatsApp session...</p>
+              </div>
+
+              <div id="qrReadyWrap" class="hidden">
+                <div class="qr-code-box">
+                  <img id="qrImage" alt="WhatsApp QR Code" />
+                </div>
+                <p style="font-size:13px; color:var(--text-2);">Scan in WhatsApp &rarr; Linked Devices</p>
+              </div>
+
+              <div id="connectedInfo" class="hidden">
+                <div class="hub-connected-badge">
+                  <span class="status-dot connected"></span>
+                  <div style="flex:1; text-align:left; min-width:0;">
+                    <strong id="connectedName" style="display:block;">Connected</strong>
+                    <span id="connectedPhone" class="mono" style="font-size:12.5px; color:var(--text-2);"></span>
+                  </div>
+                  <button id="logoutBtn" class="btn btn-danger btn-sm" type="button">Unlink</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ios-card">
+            <div class="ios-card-header">
+              <div class="ios-card-title-group">
+                <div class="ios-squircle"><i data-lucide="sliders-horizontal"></i></div>
+                <div>
+                  <h2>Delivery</h2>
+                  <p>How and when replies go out</p>
+                </div>
+              </div>
+            </div>
+            <div class="ios-inset-group" style="margin-bottom:0;">
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Direct Chats Only</strong>
+                  <small>Ignore groups &amp; broadcasts</small>
+                </div>
+                <input id="dmOnlyToggle" type="checkbox" switch checked aria-label="Direct chats only" />
+              </div>
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Typing Indicator</strong>
+                  <small>Show "typing..." before a reply</small>
+                </div>
+                <input id="typingIndicatorToggle" type="checkbox" switch checked aria-label="Typing indicator" />
+              </div>
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Reply Delay</strong>
+                  <small>Seconds before sending</small>
+                </div>
+                <input id="defaultDelayInput" type="number" min="0" max="30" value="2" aria-label="Reply delay, in seconds" style="width:72px;" />
+              </div>
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Pause When You Chat</strong>
+                  <small>Minutes to stay quiet after you type (0 = off)</small>
+                </div>
+                <input id="manualPauseInput" type="number" min="0" max="1440" value="30" aria-label="Pause when you chat, in minutes" style="width:72px;" />
+              </div>
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Gap Between Replies</strong>
+                  <small>Minimum seconds per contact (0 = off)</small>
+                </div>
+                <input id="contactCooldownInput" type="number" min="0" max="3600" value="0" aria-label="Gap between replies, in seconds" style="width:72px;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TAB 1: BULK BROADCAST SENDER
+           ========================================== -->
+      <div id="bulkTab" class="tab-pane" role="tabpanel">
+        
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="bar-chart-2"></i> Dispatch monitor &amp; metrics
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="send"></i>
+              </div>
+              <div>
+                <h2>Bulk Broadcast Sender</h2>
+                <p>Personalized messages with paced sending and spin-tax</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="jumpKnowledgeBtn" class="btn btn-secondary btn-sm">
+              <i data-lucide="book-open"></i>
+              <span>Product knowledge</span>
+              <span id="knowledgeCountBadge" class="badge-count">0</span>
+            </button>
+            <button type="button" id="clearBulkLogsBtn" class="btn btn-secondary btn-sm">
+              <i data-lucide="trash-2"></i>
+              <span>Clear Logs</span>
+            </button>
+            </div>
+          </div>
+
+          <div id="restrictionBanner" class="restriction-banner hidden" role="alert">
+            <i data-lucide="octagon-alert"></i>
+            <div>
+              <strong id="restrictionTitle"></strong>
+              <small>Don't re-link or use another number to get around this, as that can make it longer. Your saved progress is safe.</small>
+            </div>
+          </div>
+
+          <div id="resumePanel" class="resume-panel hidden">
+            <div class="resume-head">
+              <div>
+                <strong id="resumeTitle"></strong>
+                <small id="resumeText"></small>
+              </div>
+              <button type="button" id="resumeDiscardBtn" class="link-btn">Discard</button>
+            </div>
+            <div id="resumeBatchRow" class="resume-actions">
+              <select id="resumeBatchSize" aria-label="How many to load">
+                <option value="10">Next 10</option>
+                <option value="20">Next 20</option>
+                <option value="30">Next 30</option>
+              </select>
+              <button type="button" id="resumeLoadBtn" class="btn btn-secondary btn-sm">Load into list</button>
+            </div>
+            <div id="resumeLegacyRow" class="resume-actions hidden">
+              <button type="button" id="resumeImportBtn" class="btn btn-secondary btn-sm">Use the list below</button>
+            </div>
+            <div id="resumeNote" class="import-note hidden" role="status"></div>
+          </div>
+
+          <!-- Liquid Progress & Metrics Card -->
+          <div class="ios-progress-card">
+            <div class="progress-header">
+              <span id="bulkProgressStatus" class="progress-title">Idle • Ready</span>
+              <span id="bulkProgressPercent" class="progress-percentage">0%</span>
+            </div>
+            <div class="ios-progress-track">
+              <div id="bulkProgressFill" class="ios-progress-fill"></div>
+            </div>
+
+            <div class="ios-metrics-grid">
+              <div class="metric-pill total">
+                <span id="metricTotal" class="metric-val">0</span>
+                <span class="metric-label">Total</span>
+              </div>
+              <div class="metric-pill sent">
+                <span id="metricSent" class="metric-val">0</span>
+                <span class="metric-label">Sent</span>
+              </div>
+              <div class="metric-pill failed">
+                <span id="metricFailed" class="metric-val">0</span>
+                <span class="metric-label">Failed</span>
+              </div>
+              <div class="metric-pill pending">
+                <span id="metricPending" class="metric-val">0</span>
+                <span class="metric-label">Remaining</span>
+              </div>
+            </div>
+
+            <div id="bulkLiveStatusBanner" class="ios-status-banner hidden">
+              <div class="spinner"></div>
+              <span id="bulkLiveStatusText">Starting campaign...</span>
+            </div>
+          </div>
+
+          <!-- Section Eyebrow -->
+          <span class="ios-section-eyebrow" style="margin-top:20px;">
+            <i data-lucide="edit-3"></i> Campaign composer
+          </span>
+
+          <!-- Campaign Configuration Form -->
+          <form id="bulkCampaignForm">
+            <div class="form-group">
+              <label for="campaignNameInput">Campaign Title</label>
+              <input id="campaignNameInput" type="text" placeholder="e.g. Festival Offer or Client Announcement" value="New Broadcast Campaign" required />
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                <label for="bulkRecipientsInput">Recipients (One per line: Phone, Name)</label>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="loadSampleContactsBtn" class="btn btn-secondary btn-sm">
+                    <i data-lucide="users"></i>
+                    <span>Load Sample</span>
+                  </button>
+                  <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+                    <i data-lucide="upload"></i>
+                    <span>Upload CSV or PDF</span>
+                    <input type="file" id="bulkCsvFileInput" accept=".csv,.txt,.pdf,application/pdf" style="display:none;" />
+                  </label>
+                </div>
+              </div>
+              <textarea
+                id="bulkRecipientsInput"
+                rows="4"
+                placeholder="919876543210, Alex&#10;919876543211, Maria&#10;919876543212, John, VIP"
+                required
+              ></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <small id="bulkRecipientsParsedCount" class="field-hint">0 valid numbers detected</small>
+                <small class="field-hint">Supports international formatting (+91, +1, etc.)</small>
+              </div>
+              <div id="bulkImportNote" class="import-note hidden" role="status"></div>
+
+              <div id="countryCodeBar" class="country-bar hidden">
+                <div class="country-bar-label">
+                  <i data-lucide="globe"></i>
+                  <span id="countryCodeStatus"></span>
+                </div>
+                <div class="country-bar-controls">
+                  <select id="countryCodeSelect" aria-label="Country code for numbers without one"></select>
+                  <button type="button" id="countryCodeApplyBtn" class="btn btn-primary btn-sm" disabled>Add code</button>
+                </div>
+              </div>
+              <div id="countryCodeDone" class="import-note success hidden" role="status">
+                <span id="countryCodeDoneText"></span>
+                <button type="button" id="countryCodeUndoBtn" class="link-btn">Undo</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bulkTemplateInput">Message Template</label>
+              <textarea
+                id="bulkTemplateInput"
+                rows="3"
+                placeholder="{greeting} {first_name}! 👋 {Hope you are having a great day|Quick update for you}:"
+                required
+              ></textarea>
+
+              <div class="bulk-tag-chips">
+                <span class="preview-label" style="margin: 4px 6px 0 0; line-height:22px;">Insert Tag:</span>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{greeting}">{greeting}</button>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{first_name}">{first_name}</button>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{name}">{name}</button>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{day}">{day}</button>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{time}">{time}</button>
+                <button type="button" class="chip-tag" data-input-target="bulkTemplateInput" data-tag="{random_code}">{random_code}</button>
+                <button type="button" class="chip-tag spintax" data-input-target="bulkTemplateInput" data-tag="{Hi|Hello|Hey}">{Hi|Hello|Hey}</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">Image (optional)</span>
+              <label id="bulkImageDrop" class="image-drop">
+                <i data-lucide="image-plus"></i>
+                <span><strong>Add an image</strong> or drag one here</span>
+                <small>JPG or PNG, up to 5 MB. Your message becomes the caption.</small>
+                <input type="file" id="bulkImageInput" accept="image/jpeg,image/png" class="visually-hidden" />
+              </label>
+              <div id="bulkImageChosen" class="image-chosen hidden">
+                <img id="bulkImageThumb" alt="Selected image" />
+                <div>
+                  <strong id="bulkImageName"></strong>
+                  <small id="bulkImageSize"></small>
+                </div>
+                <button type="button" id="bulkImageRemoveBtn" class="btn btn-secondary btn-sm">Remove</button>
+              </div>
+              <div id="bulkImageError" class="import-note error hidden" role="alert"></div>
+            </div>
+
+            <!-- WhatsApp Message Preview -->
+            <div class="wa-bubble-preview-wrap">
+              <span class="preview-label">Live WhatsApp Bubble Preview</span>
+              <div class="wa-bubble outgoing">
+                <img id="bulkPreviewImage" class="bubble-image hidden" alt="" />
+                <p id="bulkPreviewText" style="margin:0;">Good evening Alex! 👋 Hope you are having a great day.</p>
+                <span class="wa-bubble-meta">
+                  <span id="bulkPreviewTime">11:15 PM</span>
+                  <span class="wa-ticks">✓✓</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Section Eyebrow -->
+            <span class="ios-section-eyebrow" style="margin-top:16px;">
+              <i data-lucide="timer"></i> Pacing
+            </span>
+
+            <!-- Pacing Controls -->
+            <div class="ios-inset-group">
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Random Delay</strong>
+                  <small>Natural random pause between contacts</small>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <input id="bulkMinDelay" type="number" min="1" max="60" value="4" style="width:60px; padding:4px 8px;" />
+                  <span>to</span>
+                  <input id="bulkMaxDelay" type="number" min="1" max="120" value="8" style="width:60px; padding:4px 8px;" />
+                  <span>s</span>
+                </div>
+              </div>
+
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Simulate Typing Presence</strong>
+                  <small>Displays "typing..." status before sending</small>
+                </div>
+                <input id="bulkTypingToggle" type="checkbox" switch checked />
+              </div>
+
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Batch Pause</strong>
+                  <small>Pause for 25s after every 20 messages</small>
+                </div>
+                <input id="bulkBatchPauseToggle" type="checkbox" switch checked />
+              </div>
+
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Dry Run / Test Mode</strong>
+                  <small>Simulates campaign without sending live WhatsApp texts</small>
+                </div>
+                <input id="bulkDryRunToggle" type="checkbox" switch />
+              </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div style="display:flex; gap:10px; margin-top:16px;">
+              <button type="submit" id="startBulkBtn" class="btn btn-primary btn-lg">
+                <i data-lucide="play"></i>
+                <span>Start Campaign</span>
+              </button>
+              <button type="button" id="pauseBulkBtn" class="btn btn-secondary btn-lg hidden">
+                <i data-lucide="pause"></i>
+                <span>Pause</span>
+              </button>
+              <button type="button" id="resumeBulkBtn" class="btn btn-apple-blue btn-lg hidden">
+                <i data-lucide="play"></i>
+                <span>Resume</span>
+              </button>
+              <button type="button" id="stopBulkBtn" class="btn btn-danger btn-lg hidden">
+                <i data-lucide="square"></i>
+                <span>Stop</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Live Dispatch Stream -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin: 24px 0 10px;">
+            <span class="preview-label">Live Dispatch Stream</span>
+            <button type="button" id="exportBulkCsvBtn" class="btn btn-secondary btn-sm">
+              <i data-lucide="download"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div id="bulkLogsStream" class="activity-feed-list scroller" style="max-height:360px;">
+            <p class="field-hint" style="text-align:center; padding:20px 0;">No messages dispatched yet. Configure your recipients and hit Start!</p>
+          </div>
+        </div>
+
+        <!-- Product knowledge base -->
+        <section id="knowledgeCard" class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle"><i data-lucide="book-open"></i></div>
+              <div>
+                <h2>Product knowledge</h2>
+                <p>When someone replies to your broadcast, the AI answers from this</p>
+              </div>
+            </div>
+            <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+              <i data-lucide="upload"></i>
+              <span>Upload TXT or PDF</span>
+              <input type="file" id="knowledgeFileInput" accept=".txt,.csv,.md,.pdf,application/pdf" style="display:none;" />
+            </label>
+          </div>
+
+          <div id="knowledgeModeHint" class="import-note hidden"></div>
+
+          <form id="knowledgeForm" class="knowledge-form">
+            <input type="hidden" id="knowledgeEditId" />
+            <div class="form-group">
+              <label for="knowledgeTitleInput">Product or topic</label>
+              <input id="knowledgeTitleInput" type="text" maxlength="120" placeholder="e.g. Website package, Delivery, Returns" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="knowledgeContentInput">Details</label>
+              <textarea id="knowledgeContentInput" rows="4" maxlength="4000" placeholder="e.g. Business website, 5 pages, Rs 15,000. Delivered in 7 days. Includes 1 year of hosting."></textarea>
+              <small class="field-hint">Include exact prices, sizes and timings. The AI should only state what's written here.</small>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" id="knowledgeSaveBtn" class="btn btn-primary">Add to knowledge</button>
+              <button type="button" id="knowledgeCancelBtn" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+
+          <div id="knowledgeNote" class="import-note hidden" role="status"></div>
+          <div id="knowledgeList" class="knowledge-list"></div>
+
+          <span class="ios-section-eyebrow" style="margin-top:20px;">Ask it like a customer</span>
+          <form id="knowledgeTestForm" style="display:flex; gap:10px;">
+            <input id="knowledgeTestInput" type="text" placeholder="e.g. How much is the website package?" autocomplete="off" style="flex:1; min-width:0;" />
+            <button type="submit" id="knowledgeTestBtn" class="btn btn-secondary">Ask</button>
+          </form>
+          <div id="knowledgeTestResult" class="ai-test-result hidden" role="status"></div>
+          <small id="knowledgeTestSources" class="field-hint hidden"></small>
+        </section>
+      </div>
+
+      <!-- ==========================================
+           TAB 2: KEYWORD AUTO-REPLY RULES
+           ========================================== -->
+      <div id="rulesTab" class="tab-pane" role="tabpanel">
+        
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="message-square"></i> Conversational logic &amp; triggers
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="message-square"></i>
+              </div>
+              <div>
+                <h2>Smart Auto-Reply Rules</h2>
+                <p>Priority order • Dynamic greetings, spin-tax, time/day &amp; custom delays</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="openTemplateLibraryBtn" class="btn btn-secondary">
+                <i data-lucide="book-open"></i>
+                <span>Template Library</span>
+              </button>
+              <button type="button" id="openAddRuleBtn" class="btn btn-primary">
+                <i data-lucide="plus-circle"></i>
+                <span>New Rule</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="field-hint rules-order-hint">
+            Rules are checked from top to bottom and the first match wins. Use the arrows to change priority.
+          </p>
+
+          <div id="rulesList" class="rules-list"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           AI ASSISTANT: LOCAL OLLAMA DRAFT REPLIES
+           ========================================== -->
+      <div id="aiTab" class="tab-pane" role="tabpanel">
+
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="inbox"></i> Drafts waiting for you
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="bot-message-square"></i>
+              </div>
+              <div>
+                <h2>AI Reply Drafts</h2>
+                <p id="draftsSubtitle">Replies waiting for you to press Send</p>
+              </div>
+            </div>
+          </div>
+          <div id="draftsList" class="drafts-list"></div>
+        </div>
+
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow" style="margin-top:20px;">
+          <i data-lucide="sliders"></i> Assistant settings
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-inset-group">
+            <div class="ios-inset-row">
+              <div class="ios-inset-label">
+                <strong>AI Replies</strong>
+                <small id="aiModeHint">For messages no keyword rule matches. Runs offline on this PC.</small>
+              </div>
+              <select id="aiModeSelect" class="ai-model-select" aria-label="AI reply mode">
+                <option value="off">Off</option>
+                <option value="draft">Draft: I approve each reply</option>
+                <option value="auto">Auto: send without asking</option>
+              </select>
+            </div>
+
+            <div class="ios-inset-row">
+              <div class="ios-inset-label">
+                <strong>Local Model</strong>
+                <small id="aiStatusText">Checking Ollama…</small>
+              </div>
+              <select id="aiModelSelect" class="ai-model-select" aria-label="Local model"></select>
+            </div>
+          </div>
+
+          <form id="aiForm">
+            <div class="form-group">
+              <label for="aiPersonaInput">Your Style</label>
+              <textarea id="aiPersonaInput" rows="2" maxlength="500" placeholder="e.g. Friendly and casual. Mixes Hindi and English."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="aiKnowledgeInput">Facts It May Use</label>
+              <textarea id="aiKnowledgeInput" rows="4" maxlength="1500" placeholder="e.g. I work 10am to 6pm, Monday to Friday. Website packages start at ₹15,000."></textarea>
+              <small class="field-hint">It's told not to go beyond these facts, but small models can still make things up, especially in Auto mode where nobody checks the reply.</small>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Save AI Settings</button>
+              <span id="aiDirtyHint" class="dirty-hint hidden">● Unsaved changes</span>
+            </div>
+          </form>
+
+          <span class="ios-section-eyebrow" style="margin-top:20px;">
+            <i data-lucide="flask-conical"></i> Try it
+          </span>
+
+          <form id="aiTestForm" style="display:flex; gap:10px;">
+            <input id="aiTestInput" type="text" placeholder="Type a message a contact might send…" autocomplete="off" style="flex:1; min-width:0;" />
+            <button type="submit" id="aiTestBtn" class="btn btn-secondary">Try</button>
+          </form>
+          <div id="aiTestResult" class="ai-test-result hidden" role="status"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TAB 3: AWAY / OUT-OF-OFFICE RESPONDER
+           ========================================== -->
+      <div id="awayTab" class="tab-pane" role="tabpanel">
+        
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="moon"></i> Scheduled &amp; after-hours responders
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="moon"></i>
+              </div>
+              <div>
+                <h2>Smart Away &amp; Out-of-Office</h2>
+                <p>Auto-reply when no keyword matches or during off-hours with time-aware greetings</p>
+              </div>
+            </div>
+            <input id="awayEnabledToggle" type="checkbox" switch checked aria-label="Enable away mode" />
+          </div>
+
+          <div id="awayLiveStatus" class="away-live-status" role="status"></div>
+
+          <!-- Quick Presets -->
+          <div style="margin-bottom: 14px;">
+            <span class="preview-label">Quick Presets:</span>
+            <div class="bulk-tag-chips" style="margin-top:4px;">
+              <button type="button" class="chip-tag" id="presetNightBtn"><i data-lucide="moon"></i> Night (22:00 - 08:00)</button>
+              <button type="button" class="chip-tag" id="presetMeetingBtn"><i data-lucide="briefcase"></i> In Meeting</button>
+              <button type="button" class="chip-tag" id="presetVacationBtn"><i data-lucide="sun"></i> Vacation</button>
+              <button type="button" class="chip-tag" id="presetAlwaysAwayBtn"><i data-lucide="zap"></i> Always Active</button>
+            </div>
+          </div>
+
+          <form id="awayForm">
+            <div class="ios-inset-group">
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Schedule Active Hours Only</strong>
+                  <small>Ideal for night time or after-work automated replies</small>
+                </div>
+                <input id="awayScheduleToggle" type="checkbox" switch />
+              </div>
+
+              <div id="scheduleTimeRow" class="ios-inset-row hidden">
+                <div class="ios-inset-label">
+                  <strong>Working / Away Window</strong>
+                  <small>Auto-reply is only dispatched between these hours</small>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input id="awayStartTime" type="time" value="22:00" style="width:110px;" />
+                  <span>to</span>
+                  <input id="awayEndTime" type="time" value="08:00" style="width:110px;" />
+                </div>
+              </div>
+
+              <div class="ios-inset-row">
+                <div class="ios-inset-label">
+                  <strong>Cooldown per Contact</strong>
+                  <small>Only reply once every X minutes per person</small>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <input id="awayCooldown" type="number" min="0" max="1440" value="30" style="width:75px;" />
+                  <span style="font-size:0.85rem;">min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="awayMessageText">Away Reply Template</label>
+              <textarea id="awayMessageText" rows="3" placeholder="{greeting} {first_name}! 👋 I am currently away from my phone..."></textarea>
+
+              <div class="bulk-tag-chips">
+                <span class="preview-label" style="margin: 4px 6px 0 0; line-height:22px;">Insert Tag:</span>
+                <button type="button" class="chip-tag" data-input-target="awayMessageText" data-tag="{greeting}">{greeting}</button>
+                <button type="button" class="chip-tag" data-input-target="awayMessageText" data-tag="{first_name}">{first_name}</button>
+                <button type="button" class="chip-tag" data-input-target="awayMessageText" data-tag="{name}">{name}</button>
+                <button type="button" class="chip-tag" data-input-target="awayMessageText" data-tag="{day}">{day}</button>
+                <button type="button" class="chip-tag spintax" data-input-target="awayMessageText" data-tag="{Hi|Hey|Hello}">{Hi|Hey|Hello}</button>
+              </div>
+            </div>
+
+            <div class="wa-bubble-preview-wrap">
+              <span class="preview-label">Live Away Bubble Preview</span>
+              <div class="wa-bubble outgoing">
+                <p id="awayBubblePreviewText" style="margin:0;"></p>
+                <span class="wa-bubble-meta">
+                  <span>11:15 PM</span>
+                  <span class="wa-ticks">✓✓</span>
+                </span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:16px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Save Away Settings</button>
+              <button type="button" id="resetCooldownsBtn" class="btn btn-secondary">Reset Cooldowns</button>
+              <span id="awayDirtyHint" class="dirty-hint hidden">● Unsaved changes</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TAB 4: CONTACT WHITELIST & BLACKLIST
+           ========================================== -->
+      <div id="contactsTab" class="tab-pane" role="tabpanel">
+        
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="users"></i> Per-contact whitelist &amp; blacklist
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="users"></i>
+              </div>
+              <div>
+                <h2>Contact Filtering</h2>
+                <p>Filter which contacts receive automatic responses</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactFilterMode">Reply Filter Mode</label>
+            <select id="contactFilterMode">
+              <option value="blacklist">Reply to everyone EXCEPT Blacklist (Recommended)</option>
+              <option value="whitelist">ONLY reply to contacts in Whitelist</option>
+              <option value="all">Reply to all Direct Messages (No filter)</option>
+            </select>
+          </div>
+
+          <div class="ios-segmented-control" style="margin: 14px 0;">
+            <button type="button" id="tabBlacklistBtn" class="ios-segment-btn active">
+              <i data-lucide="ban"></i>
+              <span>Blacklist (<span id="blacklistCount">0</span>)</span>
+            </button>
+            <button type="button" id="tabWhitelistBtn" class="ios-segment-btn">
+              <i data-lucide="check-circle-2"></i>
+              <span>Whitelist (<span id="whitelistCount">0</span>)</span>
+            </button>
+          </div>
+
+          <form id="addContactForm" style="display:flex; gap:10px; margin-bottom:14px;">
+            <input id="contactPhoneInput" type="text" placeholder="Phone (e.g. 919876543210)" required style="flex:1;" />
+            <input id="contactLabelInput" type="text" placeholder="Contact Name (optional)" style="flex:1;" />
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="user-plus"></i>
+              <span>Add Contact</span>
+            </button>
+          </form>
+
+          <div id="contactItemsList" class="activity-feed-list scroller" style="max-height: 380px;"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TAB 5: LIVE ACTIVITY FEED
+           ========================================== -->
+      <div id="logsTab" class="tab-pane" role="tabpanel">
+        
+        <!-- Section Eyebrow -->
+        <span class="ios-section-eyebrow">
+          <i data-lucide="activity"></i> Real-time message audit &amp; telemetry
+        </span>
+
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="ios-card-title-group">
+              <div class="ios-squircle">
+                <i data-lucide="activity"></i>
+              </div>
+              <div>
+                <h2>Live WhatsApp Activity Feed</h2>
+                <p>Real-time audit log of incoming chats, rule evaluations, and replies</p>
+              </div>
+            </div>
+            <span id="liveChip" class="live-chip"><i></i>Live</span>
+            <button id="clearLogsBtn" class="btn btn-secondary btn-sm" type="button">
+              <i data-lucide="trash-2"></i>
+              <span>Clear Feed</span>
+            </button>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="feed-filter-bar">
+            <div class="feed-filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="replied">Replied</button>
+              <button type="button" class="filter-pill" data-filter="skipped">Skipped</button>
+              <button type="button" class="filter-pill" data-filter="simulated">Simulated</button>
+            </div>
+            <div class="search-input-wrap">
+              <i data-lucide="search"></i>
+              <input type="text" id="logSearchInput" placeholder="Search phone or text..." />
+            </div>
+          </div>
+
+          <div id="waChatFeedList" class="activity-feed-list scroller" style="max-height: 520px;">
+            <p class="field-hint" style="text-align:center; padding:20px;">No message activity recorded yet.</p>
+          </div>
+        </div>
+      </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Rule editor dialog -->
+  <dialog id="ruleDialog">
+    <form id="ruleModalForm" method="dialog" class="dialog-form">
+      <div class="dialog-grabber"></div>
+      <div class="dialog-header">
+        <h2 id="ruleDialogTitle">Add Smart Rule</h2>
+        <button type="button" id="closeDialogBtn" class="ios-icon-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <input type="hidden" id="ruleIdInput" />
+
+      <div class="form-group">
+        <label for="ruleNameInput">Rule Title</label>
+        <input id="ruleNameInput" type="text" placeholder="e.g. Greeting or Price Inquiry" required />
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="ruleMatchTypeInput">Match Trigger Condition</label>
+          <select id="ruleMatchTypeInput">
+            <option value="contains">Contains Any Keyword (Default)</option>
+            <option value="exact">Exact Message Match</option>
+            <option value="starts_with">Starts With</option>
+            <option value="ends_with">Ends With</option>
+            <option value="contains_all">Contains ALL Keywords</option>
+            <option value="regex">Regular Expression (Regex)</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ruleCooldownInput">Cooldown</label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input id="ruleCooldownInput" type="number" min="0" max="1440" value="10" />
+              <span style="font-size:0.8rem; color:var(--text-2);">m</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ruleDelayInput">Reply Delay</label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input id="ruleDelayInput" type="number" min="0" max="30" value="2" />
+              <span style="font-size:0.8rem; color:var(--text-2);">s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ruleKeywordsInput">Trigger Keywords (comma-separated)</label>
+        <input id="ruleKeywordsInput" type="text" placeholder="e.g. hi, hello, hey" required />
+        <small id="ruleKeywordsError" class="field-error hidden" role="alert"></small>
+      </div>
+
+      <div class="form-group rule-test-box">
+        <label for="ruleTestInput">Try a Message</label>
+        <input id="ruleTestInput" type="text" placeholder="Type something a contact might send…" autocomplete="off" />
+        <small id="ruleTestResult" class="rule-test-result">Type a message to check whether this rule would trigger.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="ruleReplyInput">Auto-Reply Message Template</label>
+        <textarea id="ruleReplyInput" rows="4" placeholder="{greeting} {first_name}! 👋 {How can I help you today?|Great to hear from you. What can I do for you?}" required></textarea>
+
+        <div class="bulk-tag-chips">
+          <span class="preview-label" style="margin: 4px 6px 0 0; line-height:22px;">Insert Tag:</span>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{greeting}">{greeting}</button>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{first_name}">{first_name}</button>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{name}">{name}</button>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{day}">{day}</button>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{time}">{time}</button>
+          <button type="button" class="chip-tag" data-input-target="ruleReplyInput" data-tag="{random_code}">{random_code}</button>
+          <button type="button" class="chip-tag spintax" data-input-target="ruleReplyInput" data-tag="{Hi|Hello|Hey}">{Hi|Hello|Hey}</button>
+        </div>
+      </div>
+
+      <div class="wa-bubble-preview-wrap" style="margin:10px 0;">
+        <span class="preview-label">Live Preview on WhatsApp</span>
+        <div class="wa-bubble outgoing">
+          <p id="rulePreviewBubbleText" style="margin:0;">Good evening Alex! 👋 How can I help you today?</p>
+          <span class="wa-bubble-meta">
+            <span>11:15 PM</span>
+            <span class="wa-ticks">✓✓</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" id="cancelRuleBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Rule</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- iOS Modal Dialog: Pre-Built Template Library -->
+  <dialog id="templateDialog">
+    <div class="dialog-form">
+      <div class="dialog-grabber"></div>
+      <div class="dialog-header">
+        <div>
+          <h2>Auto-Reply Template Library</h2>
+          <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-2);">Click any template to load it into your rules</p>
+        </div>
+        <button type="button" id="closeTemplateDialogBtn" class="ios-icon-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="templateGrid" class="template-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- Ctrl+K command palette -->
+  <dialog id="commandPalette" aria-label="Search pages and actions">
+    <div class="command-search">
+      <i data-lucide="search"></i>
+      <input id="commandInput" type="text" placeholder="Search pages, rules and actions…" autocomplete="off" aria-label="Search" />
+      <kbd>Esc</kbd>
+    </div>
+    <div id="commandList" class="command-list" role="listbox"></div>
+  </dialog>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/shared/country-codes.js"></script>
+  <script src="/assets/js/app/core/state.js"></script>
+  <script src="/assets/js/app/core/helpers.js"></script>
+  <script src="/assets/js/app/core/theme.js"></script>
+  <script src="/assets/js/app/core/navigation.js"></script>
+  <script src="/assets/js/app/core/template-tags.js"></script>
+  <script src="/assets/js/app/rules/rules.js"></script>
+  <script src="/assets/js/app/away/away.js"></script>
+  <script src="/assets/js/app/overview/overview.js"></script>
+  <script src="/assets/js/app/away/away-presets.js"></script>
+  <script src="/assets/js/app/ai/ai-assistant.js"></script>
+  <script src="/assets/js/app/broadcast/knowledge.js"></script>
+  <script src="/assets/js/app/broadcast/broadcast-safety.js"></script>
+  <script src="/assets/js/app/broadcast/broadcast-image.js"></script>
+  <script src="/assets/js/app/broadcast/broadcast.js"></script>
+  <script src="/assets/js/app/whatsapp/connection-status.js"></script>
+  <script src="/assets/js/app/settings/settings.js"></script>
+  <script src="/assets/js/app/contacts/contacts.js"></script>
+  <script src="/assets/js/app/activity/activity.js"></script>
+  <script src="/assets/js/app/whatsapp/whatsapp-actions.js"></script>
+  <script src="/assets/js/app/core/realtime.js"></script>
+  <script src="/assets/js/app/core/init.js"></script>
+</body>
+</html>

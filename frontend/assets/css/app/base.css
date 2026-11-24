@@ -1,0 +1,114 @@
+/* ==========================================================================
+   WhatsApp Chatwise design system
+   Neutral surfaces, 1px borders, one green accent. The data is the loud part.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f6f7f7;
+  --surface: #ffffff;
+  --surface-2: #f3f5f4;
+  --surface-3: #e9ecea;
+  --border: #e3e6e4;
+  --border-strong: #cfd4d1;
+  --text: #16201c;
+  --text-2: #55615b;
+  --text-3: #6f7a74;
+  --accent: #0b7a55;
+  --accent-hover: #09684a;
+  --accent-soft: #e4f3ec;
+  --accent-text: #08664a;
+  --on-accent: #ffffff;
+  --danger: #c5322f;
+  --danger-soft: #fcebea;
+  --warning: #9a6200;
+  --warning-soft: #fdf2dc;
+  --info: #1f66bd;
+  --info-soft: #e7f0fb;
+  --bubble-in: #ffffff;
+  --bubble-out: #dcf7c5;
+  --bubble-out-text: #10210f;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 20, 0.05);
+  --shadow-lg: 0 16px 48px rgba(16, 24, 20, 0.18);
+
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+
+  --font: Inter, "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --sidebar-width: 240px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Names still used by markup that app.js renders */
+  --ios-text-secondary: var(--text-2);
+  --ios-card-tertiary: var(--surface-3);
+  --ios-red: var(--danger);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0e1211;
+  --surface: #161b19;
+  --surface-2: #1c2220;
+  --surface-3: #262d2a;
+  --border: #272e2b;
+  --border-strong: #3a4340;
+  --text: #edf1ef;
+  --text-2: #aab4af;
+  --text-3: #8d9892;
+  --accent: #2fb585;
+  --accent-hover: #3cc794;
+  --accent-soft: #15332a;
+  --accent-text: #5fd3a8;
+  --on-accent: #06231a;
+  --danger: #f0716e;
+  --danger-soft: #3a1c1c;
+  --warning: #e6b252;
+  --warning-soft: #352a14;
+  --info: #72aef2;
+  --info-soft: #17283d;
+  --bubble-in: #222a27;
+  --bubble-out: #0b4f41;
+  --bubble-out-text: #eafaf4;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+.mono { font-family: var(--mono); }
+.scroller { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+[data-lucide], svg.lucide { width: 16px; height: 16px; flex-shrink: 0; stroke-width: 1.9; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

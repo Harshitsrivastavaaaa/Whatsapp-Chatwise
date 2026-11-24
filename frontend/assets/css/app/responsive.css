@@ -1,0 +1,42 @@
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-grid, .overview-grid.even, .settings-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s var(--ease);
+  }
+  body.sidebar-open .sidebar { transform: none; box-shadow: var(--shadow-lg); }
+  body.sidebar-open .sidebar-scrim { display: block; }
+  .sidebar-toggle { display: inline-grid; }
+  .topbar { padding: 8px 16px; flex-wrap: wrap; }
+  .page { padding: 16px 16px 40px; }
+  .topbar-title p { display: none; }
+  #dynamicIsland { display: none; }
+}
+
+@media (max-width: 560px) {
+  .rule-item, .activity-entry { flex-wrap: wrap; }
+  .rule-actions { width: 100%; justify-content: flex-end; }
+  .activity-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .ios-inset-row { flex-wrap: wrap; }
+  .ai-model-select { width: 100%; max-width: none; }
+  .form-row-2 { grid-template-columns: minmax(0, 1fr); }
+  .ios-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #addContactForm { flex-wrap: wrap; }
+  .search-input-wrap { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

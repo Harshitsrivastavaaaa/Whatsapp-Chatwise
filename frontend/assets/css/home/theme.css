@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Theme: deep forest with a lime accent
+   ========================================================================== */
+body.home, .site-nav, .site-footer, .hero, .cta-band {
+  --bg: #07150f;
+  --surface: #0f2219;
+  --surface-2: #152d22;
+  --surface-3: #1f3f30;
+  --border: rgba(226, 245, 214, 0.12);
+  --border-strong: rgba(226, 245, 214, 0.24);
+  --text: #f2f8ee;
+  --text-2: #c0d0c3;
+  --text-3: #9fb3a4;
+  --accent: #b8f25c;
+  --accent-soft: rgba(184, 242, 92, 0.14);
+  --accent-text: #cdf98b;
+  --on-accent: #0a2415;
+  --accent-grad: linear-gradient(135deg, #c6f56b, #72e6a2);
+  --glow: 0 8px 26px rgba(184, 242, 92, 0.24);
+  --violet: #cdf98b;
+  --violet-soft: rgba(184, 242, 92, 0.16);
+  --bubble-in: #1a3527;
+  --bubble-out: #146a48;
+  --bubble-out-text: #effcef;
+  --series-3: #5fdc9a;
+}
+body.home { background: #07150f; }
+
+.page-bg {
+  background:
+    radial-gradient(58% 52% at 12% 0%, rgba(184, 242, 92, 0.2), transparent 70%),
+    radial-gradient(54% 54% at 92% 10%, rgba(32, 178, 120, 0.34), transparent 72%),
+    radial-gradient(50% 46% at 50% 56%, rgba(16, 120, 90, 0.2), transparent 72%),
+    radial-gradient(48% 44% at 6% 96%, rgba(32, 178, 120, 0.2), transparent 72%),
+    radial-gradient(44% 42% at 96% 92%, rgba(232, 190, 90, 0.11), transparent 72%),
+    #07150f;
+}
+
+.grad { background-image: linear-gradient(100deg, #d9fb96, #8eeea4 55%, #5fdc9a); }
+.mock-chart i { background: linear-gradient(180deg, #c6f56b, #1f9a68); }
+.mock-side b.on { background: #c6f56b; }
+.site-mark { background: linear-gradient(135deg, #c6f56b, #5fdc9a); color: #0a2415; }
+.site-nav .site-mark::before { background: linear-gradient(135deg, #c6f56b, #5fdc9a); }
+.float-chip svg, .hero-points svg, .privacy-list svg { color: #c6f56b; }
+.tone-violet .feature-icon { background: var(--accent-grad); color: var(--on-accent); box-shadow: var(--glow); }
+.viz-time i { background: linear-gradient(90deg, #1f9a68, #c6f56b); }
+.viz-feed b.ai { background: #c6f56b; }
+
+/* Two-tone icons */
+svg.lucide { stroke-width: 1.75; }
+.feature-icon { width: 42px; height: 42px; border-radius: 13px; }
+.feature-icon svg { width: 21px; height: 21px; fill: currentColor; fill-opacity: 0.18; }
+.privacy-list svg { width: 19px; height: 19px; fill: currentColor; fill-opacity: 0.16; }
+
+/* Logo mark */
+.brand-glyph { fill: currentColor; }
+.site-mark .brand-glyph { width: 21px; height: 21px; }
+.site-nav .site-mark .brand-glyph { width: 25px; height: 25px; }
